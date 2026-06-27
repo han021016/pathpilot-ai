@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Compass, User, BarChart3, Home } from "lucide-react";
+import { Compass, User, BarChart3, Home, Sparkles } from "lucide-react";
+import { motion } from "framer-motion";
 
-// 导航配置 - 定义所有页面的路由和图标
 const navItems = [
   { href: "/", label: "首页", icon: Home },
   { href: "/profile", label: "员工画像", icon: User },
@@ -16,17 +16,19 @@ export default function Navbar() {
   const pathname = usePathname();
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-[rgba(10,10,26,0.75)] backdrop-blur-xl border-b border-[rgba(99,102,241,0.1)]">
       <div className="max-w-6xl mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 group">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+          <Link href="/" className="flex items-center gap-2.5 group">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-indigo-500/25 group-hover:shadow-indigo-500/40 transition-shadow">
               <Compass className="w-5 h-5 text-white" />
             </div>
-            <span className="font-bold text-lg text-gray-900">
-              PathPilot <span className="text-blue-500">AI</span>
+            <span className="font-bold text-lg text-white">
+              PathPilot{" "}
+              <span className="gradient-text-blue">AI</span>
             </span>
+            <Sparkles className="w-3.5 h-3.5 text-cyan-400 opacity-0 group-hover:opacity-100 transition-opacity" />
           </Link>
 
           {/* 导航链接 */}
@@ -38,14 +40,27 @@ export default function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
-                    isActive
-                      ? "bg-blue-50 text-blue-600"
-                      : "text-gray-600 hover:text-gray-900 hover:bg-gray-50"
-                  }`}
+                  className="relative flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium transition-all duration-200"
                 >
-                  <Icon className="w-4 h-4" />
-                  {item.label}
+                  {isActive && (
+                    <motion.div
+                      layoutId="nav-pill"
+                      className="absolute inset-0 rounded-lg bg-indigo-500/15 border border-indigo-400/30"
+                      transition={{ type: "spring", bounce: 0.2, duration: 0.5 }}
+                    />
+                  )}
+                  <Icon
+                    className={`w-4 h-4 relative z-10 transition-colors ${
+                      isActive ? "text-indigo-300" : "text-[#5c5c8a]"
+                    }`}
+                  />
+                  <span
+                    className={`relative z-10 transition-colors ${
+                      isActive ? "text-indigo-200" : "text-[#9494b8] hover:text-[#d0d0e0]"
+                    }`}
+                  >
+                    {item.label}
+                  </span>
                 </Link>
               );
             })}

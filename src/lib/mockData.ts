@@ -44,6 +44,41 @@ export interface ActionPlanItem {
   tasks: string[];
 }
 
+// AI 返回的匹配结果类型（DeepSeek 返回的字段）
+export interface AIMatchResult {
+  job_title: string;
+  match_score: number;
+  match_reason: string;
+  strengths: string[];
+  gaps: string[];
+  action_plan_30_days: {
+    week: number;
+    title: string;
+    tasks: string[];
+  }[];
+  questions_for_hr: string[];
+}
+
+// 发送给 /api/match 的请求体
+export interface MatchRequest {
+  name: string;
+  currentRole: string;
+  department: string;
+  skills: string[];
+  yearsOfExperience: number;
+  interests: string[];
+  education: string;
+  pastProjects: string[];
+}
+
+// /api/match 的响应体
+export interface MatchResponse {
+  success: boolean;
+  data?: AIMatchResult[];
+  error?: string;
+  fallback?: boolean; // 是否使用了模拟数据降级
+}
+
 // 看板统计数据
 export interface DashboardStats {
   totalEmployees: number;
